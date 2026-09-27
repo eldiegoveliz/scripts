@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+case "${1:-}" in
+    light) wallpaper=/home/diego/wallpapers/mountain-river-green-aesthetic-desktop-wallpaper.jpg ;;
+    dark)  wallpaper=/home/diego/wallpapers/wallhaven-k8385q.jpg ;;
+    *) exit 2 ;;
+esac
+
+exec feh --bg-fill "$wallpaper"
