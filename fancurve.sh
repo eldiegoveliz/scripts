@@ -9,6 +9,10 @@ STEP_T=(0 40 47 53 58 63 70)
 LEVEL=(0 2 3 4 5 7 disengaged)
 
 trap 'echo "level auto" > $FAN; echo; echo "fan back to auto"; exit' INT TERM EXIT
+if [[ $(cat /sys/module/thinkpad_acpi/parameters/fan_control) != Y ]]; then
+  echo "thinkpad_acpi loaded without fan_control=1: cannot control fan (check initramfs/modprobe.d)" >&2
+  trap - EXIT; exit 1
+fi
 for h in /sys/class/hwmon/hwmon*; do [[ $(cat $h/name) == coretemp ]] && CPU=$h/temp1_input; done
 cur=-1
 while :; do
